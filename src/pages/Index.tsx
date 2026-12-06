@@ -73,7 +73,6 @@ const Index = () => {
           </div>
         </div>
 
-        {/* From Panic to Plan (Storyboard) */}
         <div className="mt-16 max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8 items-start">
             <div className="space-y-4">
@@ -86,7 +85,6 @@ const Index = () => {
               </Link>
             </div>
             <div className="bg-surface rounded-2xl shadow-soft p-6 border border-border">
-              {/* Illustration placeholder */}
               <div className="aspect-video w-full rounded-xl bg-surface/60 border border-border flex items-center justify-center text-text-muted">
                 App storyboard placeholder
               </div>
@@ -94,21 +92,17 @@ const Index = () => {
           </div>
         </div>
 
-        {/* Divider with extra breathing room before next section */}
         <div className="max-w-6xl mx-auto border-t border-border mt-24 mb-16" />
 
         {/* How it works + Demo Flow (moved below storyboard) */}
-        {/* Solution Section Intro */}
         <div id="how-it-works" className="max-w-5xl mx-auto mb-6 text-center">
           <h2 className="text-2xl font-rubik font-bold text-text-primary mb-2">Relief in minutes, not months</h2>
           <p className="text-text-secondary">Funds pay your provider directly—so your care isn’t delayed.</p>
         </div>
 
-        {/* Main Demo Flow */}
         <div className="max-w-5xl mx-auto">
           {showPlan ? (
             <div className="grid lg:grid-cols-2 gap-8">
-              {/* Left Column - Offer & Amount */}
               <div className="space-y-6">
                 <OfferCard 
                   key={selectedProfile.id}
@@ -123,7 +117,6 @@ const Index = () => {
                   />
                 )}
               </div>
-              {/* Right Column - Plan Timeline */}
               <div className="space-y-6">
                 <PlanTimeline 
                   amount={amount}
@@ -133,7 +126,6 @@ const Index = () => {
               </div>
             </div>
           ) : (
-            // Center the hero CTA when plan timeline is not shown
             <div className="max-w-xl mx-auto">
               <div className="space-y-6">
                 <OfferCard 
@@ -153,7 +145,6 @@ const Index = () => {
           )}
         </div>
 
-        {/* Coach Summary - Sticky Bottom of Demo Section */}
         {showPlan && (
           <div className="mt-8 max-w-5xl mx-auto">
             <CoachSummary 
@@ -165,7 +156,6 @@ const Index = () => {
           </div>
         )}
 
-        {/* Why Wells Fargo (Trust) */}
         <div className="mt-16 max-w-6xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-2xl font-rubik font-bold text-text-primary mb-3">Why Wells Fargo</h2>
@@ -191,7 +181,6 @@ const Index = () => {
           </div>
         </div>
 
-        {/* Personal Note (Founder/Story) */}
         <div className="mt-20 mb-16 max-w-4xl mx-auto">
           <div className="bg-surface border border-border rounded-2xl p-6 md:p-8 shadow-soft">
             <h2 className="text-2xl font-rubik font-bold text-text-primary mb-3">Why this matters to me</h2>
@@ -201,7 +190,6 @@ const Index = () => {
           </div>
         </div>
 
-        {/* Problem Section */}
         <div className="max-w-6xl mx-auto mb-12 mt-20">
           <div className="text-center mb-10">
             <h2 className="text-2xl font-rubik font-bold text-text-primary mb-4">Why medical bills hit harder</h2>
@@ -270,7 +258,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="border-t border-border mt-16 py-8">
         <div className="container mx-auto px-4 text-center">
           <div className="flex flex-wrap justify-center gap-6 mb-4 text-sm">

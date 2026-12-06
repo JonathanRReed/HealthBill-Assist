@@ -22,16 +22,13 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         
-        // FairFlow Design System Colors
         surface: "hsl(var(--surface))",
         elevated: "hsl(var(--elevated))",
         
-        // Text hierarchy
         "text-primary": "hsl(var(--text-primary))",
         "text-secondary": "hsl(var(--text-secondary))",
         "text-muted": "hsl(var(--text-muted))",
         
-        // Brand colors
         "brand-red": {
           DEFAULT: "hsl(var(--brand-red))",
           hover: "hsl(var(--brand-red-hover))",
@@ -43,7 +40,6 @@ export default {
           focus: "hsl(var(--brand-gold-focus))",
         },
         
-        // Semantic colors
         success: "hsl(var(--success))",
         warning: "hsl(var(--warning))",
         error: "hsl(var(--error))",

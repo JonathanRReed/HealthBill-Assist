@@ -79,7 +79,6 @@ export function DisclaimerBanner({
     );
   }
 
-  // Inline variant
   return (
     <div className={cn(
       "flex items-center gap-2 text-sm text-text-muted bg-surface/50 rounded-md p-3 border border-border",
@@ -98,7 +97,6 @@ export function DisclaimerBanner({
  */
 export function DisclaimerModal() {
   const [isOpen, setIsOpen] = useState(() => {
-    // Check if user has seen disclaimer before
     try {
       return !localStorage.getItem("healthbill_disclaimer_seen");
     } catch {

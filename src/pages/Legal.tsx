@@ -10,7 +10,6 @@ const Legal = () => {
       
       <main id="main-content" className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
-          {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl font-rubik font-bold text-text-primary mb-4">
               Disclosures & <span className="text-brand-gold">Terms</span>
@@ -20,7 +19,6 @@ const Legal = () => {
             </p>
           </div>
 
-          {/* Key Protections Cards */}
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             <Card className="p-6 bg-surface border-border text-center">
               <Shield className="w-10 h-10 text-brand-gold mx-auto mb-3" />
@@ -47,7 +45,6 @@ const Legal = () => {
             </Card>
           </div>
 
-          {/* Detailed Disclosures */}
           <Card className="p-6 bg-surface border-border">
             <Accordion type="single" collapsible className="w-full">
               
@@ -199,7 +196,6 @@ const Legal = () => {
             </Accordion>
           </Card>
 
-          {/* Important Notice */}
           <div className="mt-8 p-6 bg-warning/10 border border-warning/20 rounded-md">
             <h3 className="font-medium text-text-primary mb-2">Important Demo Notice</h3>
             <p className="text-sm text-text-secondary">
@@ -209,7 +205,6 @@ const Legal = () => {
             </p>
           </div>
 
-          {/* Attributions */}
           <div className="mt-6 p-6 bg-surface border border-border rounded-md">
             <h3 className="font-medium text-text-primary mb-2">Attributions</h3>
             <div className="text-sm text-text-secondary space-y-2">

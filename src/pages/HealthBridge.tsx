@@ -78,7 +78,6 @@ const HealthBridge = () => {
       
       <main id="main-content" className="container mx-auto px-4 py-8">
         <div className="max-w-6xl mx-auto">
-          {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl font-rubik font-bold text-text-primary mb-4">
               Health<span className="text-brand-gold">Bridge</span>
@@ -95,7 +94,6 @@ const HealthBridge = () => {
             </div>
           </div>
 
-          {/* Mock demo banner */}
           <div className="mb-8 p-4 rounded-lg border border-border bg-surface/60">
             <p className="text-sm text-text-secondary">
               This is a <span className="text-text-primary font-medium">mock demo</span> built for the
@@ -105,7 +103,6 @@ const HealthBridge = () => {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">
-            {/* Left Column - Bill Selection */}
             <div className="space-y-6">
               <Card className="p-6 bg-surface border-border">
                 <h2 className="text-xl font-medium text-text-primary mb-4">
@@ -234,7 +231,6 @@ const HealthBridge = () => {
               )}
             </div>
 
-            {/* Right Column - Preview & Timeline */}
             <div className="space-y-6">
               {selectedBill && schedule.length > 0 && (
                 <Card className="p-6 bg-surface border-border">

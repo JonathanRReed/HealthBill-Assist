@@ -6,10 +6,6 @@ interface ScreenReaderAnnouncementProps {
   clearAfter?: number;
 }
 
-/**
- * Screen reader announcement component for dynamic content updates
- * Announces important changes to screen reader users
- */
 export function ScreenReaderAnnouncement({ 
   message, 
   priority = "polite",
@@ -19,7 +15,6 @@ export function ScreenReaderAnnouncement({
 
   useEffect(() => {
     if (message && announcementRef.current) {
-      // Clear previous content
       announcementRef.current.textContent = "";
       
       // Use setTimeout to ensure the change is detected
@@ -53,9 +48,6 @@ export function ScreenReaderAnnouncement({
   );
 }
 
-/**
- * Hook for making screen reader announcements
- */
 // eslint-disable-next-line react-refresh/only-export-components
 export function useScreenReaderAnnouncement() {
   const announcementRef = useRef<HTMLDivElement>(null);
@@ -71,7 +63,6 @@ export function useScreenReaderAnnouncement() {
         }
       }, 100);
 
-      // Clear after 3 seconds
       setTimeout(() => {
         if (announcementRef.current) {
           announcementRef.current.textContent = "";
