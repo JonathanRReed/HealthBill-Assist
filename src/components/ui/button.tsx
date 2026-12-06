@@ -10,28 +10,20 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // FairFlow Primary - Brand Red
         default: "bg-brand-red hover:bg-brand-red-hover active:bg-brand-red-focus text-text-primary font-medium shadow-sm hover:shadow-md transform hover:-translate-y-0.5",
         
-        // FairFlow Secondary - Gold accent
         secondary: "bg-brand-gold hover:bg-brand-gold-hover active:bg-brand-gold-focus text-background font-medium shadow-sm hover:shadow-md transform hover:-translate-y-0.5",
         
-        // Outline variant for secondary actions
         outline: "border border-border bg-surface hover:bg-elevated hover:border-border-hover text-text-primary",
         
-        // Ghost for subtle interactions
         ghost: "hover:bg-elevated text-text-secondary hover:text-text-primary",
         
-        // Glass effect for hero sections
         glass: "bg-surface/80 backdrop-blur-sm border border-border/50 hover:bg-elevated/80 hover:border-border text-text-primary shadow-md",
         
-        // Success state
         success: "bg-success hover:bg-success/90 text-text-primary font-medium",
         
-        // Destructive
         destructive: "bg-error hover:bg-error/90 text-text-primary font-medium",
         
-        // Link style
         link: "text-brand-gold hover:text-brand-gold-hover underline-offset-4 hover:underline",
       },
       size: {

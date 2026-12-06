@@ -39,7 +39,6 @@ export function OfferCard({ profile, onOfferReady }: OfferCardProps) {
       setLoadingTime(Date.now() - startTime);
     }, 16);
 
-    // Use configured timing from mock config
     const simulated = MOCK_CONFIG.timing.minLoadingMs + 
       Math.random() * (MOCK_CONFIG.timing.maxLoadingMs - MOCK_CONFIG.timing.minLoadingMs);
     const minSpinner = 450; // ensure spinner is visible but brief
@@ -59,7 +58,6 @@ export function OfferCard({ profile, onOfferReady }: OfferCardProps) {
     setLoading(false);
     onOfferReady(offerData);
 
-    // Screen reader announcement
     if (offerData.isEligible) {
       announce(
         `Eligibility check complete. You're approved for up to $${offerData.limit} with a $${offerData.fee} flat fee.`,
@@ -196,7 +194,6 @@ export function OfferCard({ profile, onOfferReady }: OfferCardProps) {
           ))}
         </div>
 
-        {/* Confidence meter */}
         <div className="pt-1">
           {(() => {
             const avgDeposit = profile.deposits.reduce((a, b) => a + b, 0) / profile.deposits.length;

@@ -45,7 +45,6 @@ export function Navigation({ className, selectedProfile, onProfileChange }: Navi
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-6">
             <FairFlowLogo />
-            {/* Desktop Navigation - primary + More */}
             <div className="hidden md:flex items-center space-x-6" role="menubar">
               {primaryNav.map((item) => (
                 <Link
@@ -74,7 +73,6 @@ export function Navigation({ className, selectedProfile, onProfileChange }: Navi
             </div>
           </div>
 
-          {/* Right side: Profile switcher */}
           <div className="hidden md:block">
             <ProfileSwitcher
               selectedProfile={effectiveProfile}
@@ -83,7 +81,6 @@ export function Navigation({ className, selectedProfile, onProfileChange }: Navi
             />
           </div>
 
-          {/* Mobile Navigation */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button 

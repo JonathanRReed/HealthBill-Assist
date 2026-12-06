@@ -13,7 +13,6 @@ export function JudgeOverlay({ loadingTime = 0, events = [], hardshipUsage = 0 }
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Check URL params for judge mode
     const urlParams = new URLSearchParams(window.location.search);
     setIsVisible(urlParams.get('judge') === '1');
   }, []);

@@ -12,7 +12,6 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react({
-      // Enable React Compiler via Babel plugin
       babel: {
         plugins: ["babel-plugin-react-compiler"],
       },
@@ -24,13 +23,10 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    // Optimize for production
     sourcemap: mode === "development",
     minify: "esbuild",
-    // Optimize chunk size warnings
     chunkSizeWarningLimit: 500,
   },
-  // Performance optimizations
   optimizeDeps: {
     include: [
       'react',

@@ -1,39 +1,28 @@
-/**
- * Centralized mock configuration for FairFlow demo
- * This file contains all mock data, business logic, and configuration
- * to make it easy to extend and maintain the demo.
- */
-
 export interface MockConfig {
-  // Eligibility criteria
   eligibility: {
     maxDaysSinceLastDeposit: number;
     maxNsfCount: number;
     maxVariabilityRatio: number;
   };
   
-  // Limit calculation
   limits: {
     maxLimit: number;
     depositMultiplier: number;
     variabilityPenalty: number;
   };
   
-  // Fee structure
   fees: {
     feePercentage: number;
     minFee: number;
     maxFee: number;
   };
   
-  // Timing and UX
   timing: {
     minLoadingMs: number;
     maxLoadingMs: number;
     etaMinutes: number;
   };
   
-  // Demo settings
   demo: {
     showDebugInfo: boolean;
     enableMetrics: boolean;
@@ -82,9 +71,6 @@ export function calculateAprEquivalent(fee: number, amount: number, days: number
   return Math.round((fee / amount) * (365 / days) * 100);
 }
 
-/**
- * Mock business logic for offer calculation
- */
 export interface OfferCalculation {
   isEligible: boolean;
   limit: number;
@@ -101,11 +87,9 @@ export function calculateMockOffer(
 ): OfferCalculation {
   const config = MOCK_CONFIG;
   
-  // Check basic eligibility
   const reasons: string[] = [];
   const denialReasons: string[] = [];
   
-  // Recent deposit check
   const hasRecentDeposit = deposits.length > 0; // Simplified for demo
   if (hasRecentDeposit) {
     reasons.push("Steady deposits in last 30 days");
@@ -113,14 +97,12 @@ export function calculateMockOffer(
     denialReasons.push("No recent deposits found");
   }
   
-  // NSF check
   if (nsfCount <= config.eligibility.maxNsfCount) {
     reasons.push(`${nsfCount} NSF in 60 days`);
   } else {
     denialReasons.push(`Too many NSF incidents (${nsfCount})`);
   }
   
-  // Income stability check
   const avgDeposit = deposits.reduce((sum, dep) => sum + dep, 0) / deposits.length;
   const variance = deposits.reduce((sum, dep) => sum + Math.pow(dep - avgDeposit, 2), 0) / deposits.length;
   const stdDev = Math.sqrt(variance);
@@ -145,14 +127,12 @@ export function calculateMockOffer(
     };
   }
   
-  // Calculate limit
   const baseLimit = Math.round(avgDeposit * config.limits.depositMultiplier);
   const variabilityAdjustment = variabilityRatio > config.eligibility.maxVariabilityRatio ? 
     config.limits.variabilityPenalty : 1;
   const adjustedLimit = Math.round(baseLimit * variabilityAdjustment);
   const finalLimit = Math.min(adjustedLimit, config.limits.maxLimit);
   
-  // Calculate fee for the requested amount or max limit
   const amount = requestedAmount || finalLimit;
   const baseFee = amount * config.fees.feePercentage;
   const fee = Math.max(config.fees.minFee, Math.min(baseFee, config.fees.maxFee));
@@ -168,9 +148,6 @@ export function calculateMockOffer(
   };
 }
 
-/**
- * Mock payday loan comparison data
- */
 export function calculatePaydayComparison(amount: number, days: number = 14) {
   // Industry average payday loan fee: $15-17 per $100 borrowed
   const paydayFeeRate = 0.15; // 15% fee
@@ -186,9 +163,6 @@ export function calculatePaydayComparison(amount: number, days: number = 14) {
   };
 }
 
-/**
- * Generate mock payment dates based on deposit patterns
- */
 export function generatePaymentDates(deposits: number[], numPayments: number = 2): string[] {
   const today = new Date();
   const paymentDates: string[] = [];
@@ -212,9 +186,6 @@ export function generatePaymentDates(deposits: number[], numPayments: number = 2
   return paymentDates;
 }
 
-/**
- * Format payment dates for display
- */
 export function formatPaymentDate(dateStr: string): string {
   const date = new Date(dateStr);
   const today = new Date();

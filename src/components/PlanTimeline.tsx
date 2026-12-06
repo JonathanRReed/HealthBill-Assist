@@ -25,7 +25,6 @@ function PlanTimelineComponent({ amount, fee, profile: _profile }: PlanTimelineP
     const installmentAmount = Math.round(total / 2);
     const secondInstallment = total - installmentAmount;
     
-    // Generate next two payday dates
     const today = new Date();
     const nextFriday = new Date(today);
     nextFriday.setDate(today.getDate() + (5 - today.getDay() + 7) % 7);
@@ -33,7 +32,6 @@ function PlanTimelineComponent({ amount, fee, profile: _profile }: PlanTimelineP
     const secondFriday = new Date(nextFriday);
     secondFriday.setDate(nextFriday.getDate() + 14);
     
-    // If hardship, shift by one pay cycle
     if (hardship) {
       nextFriday.setDate(nextFriday.getDate() + 14);
       secondFriday.setDate(secondFriday.getDate() + 14);

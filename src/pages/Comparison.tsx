@@ -33,7 +33,6 @@ const Comparison = () => {
       
       <main id="main-content" className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
-          {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl font-rubik font-bold text-text-primary mb-4">
               Cost <span className="text-brand-gold">Comparison</span>
@@ -43,7 +42,6 @@ const Comparison = () => {
             </p>
           </div>
 
-          {/* Input Controls */}
           <Card className="p-6 bg-surface border-border mb-8">
             <div className="grid md:grid-cols-2 gap-6">
               <div>
@@ -77,9 +75,7 @@ const Comparison = () => {
             </div>
           </Card>
 
-          {/* Comparison Cards */}
           <div className="grid md:grid-cols-2 gap-8 mb-8">
-            {/* FairFlow Card */}
             <Card className="p-6 bg-surface border-border relative overflow-hidden">
               <div className="absolute top-0 right-0 bg-success text-white px-3 py-1 text-xs font-medium">
                 RECOMMENDED
@@ -135,7 +131,6 @@ const Comparison = () => {
               </div>
             </Card>
 
-            {/* Payday Lending Card */}
             <Card className="p-6 bg-surface border-warning/20">
               <div className="mb-4">
                 <h2 className="text-xl font-rubik font-bold text-text-primary mb-2">
@@ -188,7 +183,6 @@ const Comparison = () => {
             </Card>
           </div>
 
-          {/* Savings Highlight */}
           {savings > 0 && (
             <Card className="p-6 bg-gradient-gold-glow border-brand-gold/20">
               <div className="text-center">
@@ -203,7 +197,6 @@ const Comparison = () => {
             </Card>
           )}
 
-          {/* Disclaimer */}
           <div className="mt-8 p-4 bg-elevated rounded-md">
             <p className="text-xs text-text-muted leading-relaxed">
               * APR-equivalent is shown for comparison purposes only. HealthBill Assist charges a flat, 
